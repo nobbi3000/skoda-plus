@@ -1,0 +1,231 @@
+{
+  "entity": {
+    "sensor": {
+      "mileage": {
+        "default": "mdi:counter"
+      },
+      "electric_range": {
+        "default": "mdi:map-marker-distance"
+      },
+      "charging_state": {
+        "default": "mdi:ev-station"
+      },
+      "charging_error_reason": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "charge_type": {
+        "default": "mdi:current-ac"
+      },
+      "charging_rate": {
+        "default": "mdi:speedometer"
+      },
+      "remaining_charging_time": {
+        "default": "mdi:timer-sand"
+      },
+      "fully_charged_at": {
+        "default": "mdi:battery-clock"
+      },
+      "battery_care_limit": {
+        "default": "mdi:battery-heart-variant"
+      },
+      "charge_limit": {
+        "default": "mdi:battery-charging-80"
+      },
+      "charge_mode": {
+        "default": "mdi:ev-plug-type2"
+      },
+      "charging_current": {
+        "default": "mdi:current-ac"
+      },
+      "current_profile": {
+        "default": "mdi:map-marker-star"
+      },
+      "current_profile_limit": {
+        "default": "mdi:battery-charging-80"
+      },
+      "next_charging_time": {
+        "default": "mdi:clock-start"
+      },
+      "climate_state": {
+        "default": "mdi:air-conditioner"
+      },
+      "climate_reached_at": {
+        "default": "mdi:thermometer-check"
+      },
+      "auxiliary_heating_state": {
+        "default": "mdi:radiator"
+      },
+      "auxiliary_heating_mode": {
+        "default": "mdi:radiator"
+      },
+      "ventilation_state": {
+        "default": "mdi:fan"
+      },
+      "total_range": {
+        "default": "mdi:map-marker-distance"
+      },
+      "adblue_range": {
+        "default": "mdi:map-marker-distance"
+      },
+      "doors_locked": {
+        "default": "mdi:car-door-lock"
+      },
+      "parking_address": {
+        "default": "mdi:map-marker"
+      },
+      "license_plate": {
+        "default": "mdi:card-text-outline"
+      },
+      "quota_remaining": {
+        "default": "mdi:counter"
+      },
+      "quota_limit": {
+        "default": "mdi:speedometer"
+      },
+      "key_expires": {
+        "default": "mdi:key-alert"
+      },
+      "update_interval": {
+        "default": "mdi:timer-refresh-outline"
+      },
+      "api_errors": {
+        "default": "mdi:database-alert-outline"
+      },
+      "operations": {
+        "default": "mdi:remote"
+      },
+      "unknown_fields": {
+        "default": "mdi:new-box"
+      },
+      "car_type": {
+        "default": "mdi:car-info"
+      },
+      "primary_engine_type": {
+        "default": "mdi:engine"
+      },
+      "primary_engine_range": {
+        "default": "mdi:map-marker-distance"
+      },
+      "primary_engine_battery": {
+        "default": "mdi:battery"
+      },
+      "primary_engine_fuel": {
+        "default": "mdi:gas-station"
+      },
+      "secondary_engine_type": {
+        "default": "mdi:engine"
+      },
+      "secondary_engine_range": {
+        "default": "mdi:map-marker-distance"
+      },
+      "secondary_engine_battery": {
+        "default": "mdi:battery"
+      },
+      "secondary_engine_fuel": {
+        "default": "mdi:gas-station"
+      }
+    },
+    "binary_sensor": {
+      "lights": {
+        "default": "mdi:car-light-high"
+      },
+      "saved_location": {
+        "default": "mdi:map-marker-star"
+      },
+      "battery_care": {
+        "default": "mdi:battery-heart-variant"
+      },
+      "auto_unlock_plug": {
+        "default": "mdi:lock-open-variant-outline"
+      },
+      "window_heating_front": {
+        "default": "mdi:car-defrost-front"
+      },
+      "window_heating_rear": {
+        "default": "mdi:car-defrost-rear"
+      },
+      "window_heating_enabled": {
+        "default": "mdi:car-defrost-front"
+      },
+      "climate_at_unlock": {
+        "default": "mdi:car-key"
+      },
+      "climate_without_power": {
+        "default": "mdi:power-plug-off"
+      }
+    },
+    "switch": {
+      "charging": {
+        "default": "mdi:ev-station"
+      },
+      "ventilation": {
+        "default": "mdi:fan"
+      },
+      "profile_reduced_current": {
+        "default": "mdi:current-ac"
+      },
+      "profile_auto_unlock": {
+        "default": "mdi:lock-open-variant-outline"
+      },
+      "profile_minimum_enabled": {
+        "default": "mdi:battery-low"
+      },
+      "profile_time_enabled": {
+        "default": "mdi:clock-outline"
+      },
+      "profile_timer_enabled": {
+        "default": "mdi:car-clock"
+      }
+    },
+    "number": {
+      "charge_limit": {
+        "default": "mdi:battery-charging-80"
+      },
+      "profile_target": {
+        "default": "mdi:battery-charging-80"
+      },
+      "profile_minimum": {
+        "default": "mdi:battery-low"
+      }
+    },
+    "time": {
+      "profile_time_start": {
+        "default": "mdi:clock-start"
+      },
+      "profile_time_end": {
+        "default": "mdi:clock-end"
+      },
+      "profile_timer_time": {
+        "default": "mdi:car-clock"
+      }
+    },
+    "select": {
+      "charge_mode": {
+        "default": "mdi:ev-plug-type2"
+      },
+      "charging_current": {
+        "default": "mdi:current-ac"
+      }
+    },
+    "button": {
+      "refresh": {
+        "default": "mdi:refresh"
+      }
+    },
+    "climate": {
+      "climate": {
+        "default": "mdi:car-seat-heater"
+      }
+    },
+    "device_tracker": {
+      "parking_position": {
+        "default": "mdi:car"
+      }
+    }
+  },
+  "services": {
+    "start_climate": {
+      "service": "mdi:air-conditioner"
+    }
+  }
+}
