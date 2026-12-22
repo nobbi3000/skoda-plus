@@ -71,6 +71,8 @@ class SkodaSensorDescription(SensorEntityDescription):
     only_with_value: bool = False
     # Only create the sensor if the value cannot be changed by another entity.
     unless_supported: str | None = None
+    # The value only means something while the vehicle is charging.
+    only_while_charging: bool = False
 
 
 def _enum(key: str, options: list[str], **kwargs: Any) -> SkodaSensorDescription:
@@ -195,7 +197,14 @@ SENSORS: tuple[SkodaSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfTime.MINUTES,
         state_class=SensorStateClass.MEASUREMENT,
     ),
-    _time("fully_charged_at", "charging", "status", "fullyChargedAt"),
+    # When not charging, the API repeats the time of the measurement here.
+    _time(
+        "fully_charged_at",
+        "charging",
+        "status",
+        "fullyChargedAt",
+        only_while_charging=True,
+    ),
     SkodaSensorDescription(
         key="battery_care_limit",
         path=("charging", "settings", "batteryCareModeTargetValueInPercent"),
@@ -503,6 +512,11 @@ class SkodaSensor(SkodaEntity, SensorEntity):
     def native_value(self) -> Value:
         """Return the value."""
         description = self.entity_description
+        if (
+            description.only_while_charging
+            and self.get("charging", "status", "state") != "CHARGING"
+        ):
+            return None
         value = self.get(*description.path)
         if value is None:
             return None

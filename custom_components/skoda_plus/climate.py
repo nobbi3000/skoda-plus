@@ -104,11 +104,9 @@ class SkodaClimate(SkodaEntity, ClimateEntity):
     ) -> None:
         """Start the air conditioning."""
         target = temperature if temperature is not None else self.native_target_temperature
-        parameters = self.coordinator.parameters("startAirConditioning")
-        send = parameters is None or "targetTemperature" in parameters
         await self.coordinator.async_command(
             self.coordinator.api.async_start_climate(
-                target if send else None,
+                target,
                 without_external_power=without_external_power,
                 heater_source=heater_source.upper() if heater_source else None,
             )

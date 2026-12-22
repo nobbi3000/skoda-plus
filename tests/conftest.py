@@ -14,7 +14,7 @@ VEHICLE = {
                             "windowHeating": {"enabled": True, "front": "OFF", "rear": "ON"}, "carCapturedTimestamp": "2026-12-21T17:35:00Z"},
         "fuelStatus": {"carType": "electric", "totalRangeInKm": 248, "primaryEngineRange": {"engineType": "electric", "currentSoCInPercent": 59, "remainingRangeInKm": 248}},
         "charging": {"isVehicleInSavedLocation": True,
-                     "status": {"chargePowerInKw": 0.0, "chargingRateInKilometersPerHour": 0, "remainingTimeToFullyChargedInMinutes": 0, "state": "READY_FOR_CHARGING", "chargeType": "AC",
+                     "status": {"chargePowerInKw": 0.0, "chargingRateInKilometersPerHour": 0, "remainingTimeToFullyChargedInMinutes": 0, "fullyChargedAt": "2026-12-21T17:35:00Z", "state": "READY_FOR_CHARGING", "chargeType": "AC",
                                 "plugConnectionState": "CONNECTED", "plugLockState": "LOCKED", "battery": {"remainingCruisingRangeInMeters": 248000, "stateOfChargeInPercent": 59}},
                      "settings": {"targetStateOfChargeInPercent": 80, "batteryCareModeTargetValueInPercent": 80, "preferredChargeMode": "MANUAL", "availableChargeModes": ["MANUAL", "PREFERRED_CHARGING_TIMES"],
                                   "chargingCareMode": "ACTIVATED", "autoUnlockPlugWhenCharged": "OFF", "maxChargeCurrentAc": "MAXIMUM"}, "carCapturedTimestamp": "2026-12-21T17:35:00Z"},
@@ -25,7 +25,7 @@ VEHICLE = {
                              "currentVehiclePositionProfile": {"id": 1, "name": "Zuhause", "targetStateOfChargeInPercent": 80, "nextChargingTime": "22:00"}, "carCapturedTimestamp": "2026-12-21T17:35:00Z"},
         "operations": [{"name": n, "vehicleDependentParameters": p, "requiresSpin": False} for n, p in [
             ("startCharging", []), ("stopCharging", []), ("setChargingLimit", []), ("setChargeMode", []), ("setChargingCurrent", [{"name": "chargingCurrent"}]),
-            ("updateChargingProfile", []), ("startAirConditioning", [{"name": "targetTemperature"}]), ("stopAirConditioning", [])]],
+            ("updateChargingProfile", []), ("startAirConditioning", []), ("stopAirConditioning", [])]],
     },
     "errors": [{"type": "AUXILIARY_HEATING_UNSUPPORTED", "description": "x"}],
 }

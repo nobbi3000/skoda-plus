@@ -48,7 +48,7 @@ async def test_values(hass, aioclient_mock, vehicle):
     assert aioclient_mock.call_count == 1
     for key, value in {"battery": "59", "mileage": "19846", "electric_range": "248.0", "charging_state": "ready_for_charging", "charge_type": "ac", "total_range": "248",
                        "car_type": "electric", "current_profile": "Zuhause", "next_charging_time": "22:00", "climate_target": "21.5", "climate_state": "off", "parking_address": "Teststr. 1",
-                       "quota_remaining": "15", "quota_limit": "20", "api_errors": "1", "operations": "8", "unknown_fields": "1", "status_captured": "2026-12-21T17:35:00+00:00"}.items():
+                       "quota_remaining": "15", "quota_limit": "20", "api_errors": "1", "operations": "8", "unknown_fields": "1", "status_captured": "2026-12-21T17:35:00+00:00", "fully_charged_at": "unknown"}.items():
         assert state(hass, key) == value, key
     for key, value in {"lock": "off", "bonnet": "on", "trunk": "off", "charging_cable": "on", "charging_cable_lock": "off", "moving": "off", "window_heating_rear": "on", "saved_location": "on", "battery_care": "on"}.items():
         assert state(hass, key, "binary_sensor") == value, key
@@ -174,7 +174,9 @@ async def test_quota(hass, aioclient_mock, vehicle, freezer):
     vehicle["vehicle"]["charging"]["status"]["state"] = "CHARGING"
     answer(json=vehicle, headers=HEADERS)
     await c.async_refresh()
+    await hass.async_block_till_done()
     assert c.update_interval == timedelta(minutes=10)
+    assert state(hass, "fully_charged_at") == "2026-12-21T17:35:00+00:00"
 
 
 async def test_temporary_gap_and_new_values(hass, aioclient_mock, vehicle, freezer):

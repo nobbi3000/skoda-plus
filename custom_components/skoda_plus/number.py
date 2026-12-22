@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from homeassistant.components.number import NumberDeviceClass, NumberEntity
+from homeassistant.components.number import NumberEntity
 from homeassistant.const import PERCENTAGE, EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
@@ -57,7 +57,6 @@ async def async_setup_entry(
 class _PercentNumber(NumberEntity):
     """A percentage in steps of ten."""
 
-    _attr_device_class = NumberDeviceClass.BATTERY
     _attr_entity_category = EntityCategory.CONFIG
     _attr_native_unit_of_measurement = PERCENTAGE
     _attr_native_min_value = 50
