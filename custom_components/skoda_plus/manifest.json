@@ -1,10 +1,13 @@
 {
   "domain": "skoda_plus",
   "name": "Škoda Plus",
-  "codeowners": [],
+  "codeowners": [
+    "@nobbi3000"
+  ],
   "config_flow": true,
-  "documentation": "https://public.api.connect.skoda-auto.cz/docs",
+  "documentation": "https://github.com/nobbi3000/skoda-plus",
   "integration_type": "device",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/nobbi3000/skoda-plus/issues",
   "version": "0.1.0"
 }
