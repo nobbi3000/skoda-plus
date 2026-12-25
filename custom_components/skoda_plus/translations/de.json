@@ -70,6 +70,9 @@
     },
     "profile_missing": {
       "message": "Das Ladeprofil gibt es nicht mehr."
+    },
+    "not_a_timer": {
+      "message": "Dieser Schalter ist kein Abfahrtstimer."
     }
   },
   "services": {
@@ -90,6 +93,28 @@
           "description": "Nur für Fahrzeuge mit Auswahl."
         }
       }
+    },
+    "set_departure_timer": {
+      "name": "Abfahrtszeit einstellen",
+      "description": "Stellt Uhrzeit und Wochentage eines Abfahrtstimers ein.",
+      "fields": {
+        "time": {
+          "name": "Uhrzeit",
+          "description": "Abfahrtszeit."
+        },
+        "days": {
+          "name": "Wochentage",
+          "description": "Wiederholt sich an diesen Tagen."
+        },
+        "one_off_day": {
+          "name": "Einmalig am",
+          "description": "Läuft nur einmal an diesem Wochentag."
+        },
+        "enabled": {
+          "name": "Aktiv",
+          "description": "Timer einschalten."
+        }
+      }
     }
   },
   "selector": {
@@ -97,6 +122,17 @@
       "options": {
         "automatic": "Automatisch",
         "electric": "Elektrisch"
+      }
+    },
+    "weekday": {
+      "options": {
+        "monday": "Montag",
+        "tuesday": "Dienstag",
+        "wednesday": "Mittwoch",
+        "thursday": "Donnerstag",
+        "friday": "Freitag",
+        "saturday": "Samstag",
+        "sunday": "Sonntag"
       }
     }
   },

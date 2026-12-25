@@ -18,6 +18,7 @@ Home-Assistant-Integration laufen.
   Ladegrenze, Lademodus, Ladestrom, Laden starten und stoppen
 - **Ladeprofile:** Ladegrenze, Mindestladung, Ladestrom, Entriegelung, Ladezeiten, Abfahrtstimer
 - **Klima:** starten, stoppen, Temperatur, Scheibenheizung, Aktion `skoda_plus.start_climate`
+- **Abfahrtszeiten:** Aktion `skoda_plus.set_departure_timer` (Uhrzeit, Wochentage oder einmalig)
 - **Fahrzeug:** Schloss, Türen, Fenster, Hauben, Licht, Bewegung, Parkposition und Adresse, Bild
 - **Diagnose:** API-Kontingent, Ablauf des Schlüssels, Alter der Daten, neue unbekannte API-Felder
 

@@ -70,6 +70,9 @@
     },
     "profile_missing": {
       "message": "The charging profile no longer exists."
+    },
+    "not_a_timer": {
+      "message": "This switch is not a departure timer."
     }
   },
   "services": {
@@ -90,6 +93,28 @@
           "description": "Only for vehicles that offer a choice."
         }
       }
+    },
+    "set_departure_timer": {
+      "name": "Set departure timer",
+      "description": "Sets time and weekdays of a departure timer.",
+      "fields": {
+        "time": {
+          "name": "Time",
+          "description": "Departure time."
+        },
+        "days": {
+          "name": "Weekdays",
+          "description": "Repeats on these days."
+        },
+        "one_off_day": {
+          "name": "Once on",
+          "description": "Runs only once on this weekday."
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "Turn the timer on."
+        }
+      }
     }
   },
   "selector": {
@@ -97,6 +122,17 @@
       "options": {
         "automatic": "Automatic",
         "electric": "Electric"
+      }
+    },
+    "weekday": {
+      "options": {
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday",
+        "sunday": "Sunday"
       }
     }
   },

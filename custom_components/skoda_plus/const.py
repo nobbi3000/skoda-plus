@@ -38,6 +38,16 @@ ERROR_SECTIONS: Final[dict[str, str]] = {
 # How long the last known part is kept while the API reports it as unavailable.
 KEEP_SECTION_SECONDS: Final = 3600
 
+WEEKDAYS: Final = (
+    "MONDAY",
+    "TUESDAY",
+    "WEDNESDAY",
+    "THURSDAY",
+    "FRIDAY",
+    "SATURDAY",
+    "SUNDAY",
+)
+
 # A profile is always written as a whole. These are the fields the API accepts.
 PROFILE_SCHEMA: Final[dict] = {
     "id": None,

@@ -22,3 +22,34 @@ start_climate:
           options:
             - automatic
             - electric
+set_departure_timer:
+  target:
+    entity:
+      integration: skoda_plus
+      domain: switch
+  fields:
+    time:
+      selector:
+        time:
+    days:
+      selector:
+        select:
+          multiple: true
+          translation_key: weekday
+          options: &weekdays
+            - monday
+            - tuesday
+            - wednesday
+            - thursday
+            - friday
+            - saturday
+            - sunday
+    one_off_day:
+      selector:
+        select:
+          translation_key: weekday
+          options: *weekdays
+    enabled:
+      default: true
+      selector:
+        boolean:

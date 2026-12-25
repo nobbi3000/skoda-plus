@@ -5,6 +5,7 @@ from __future__ import annotations
 import voluptuous as vol
 
 from homeassistant.components.climate import DOMAIN as CLIMATE_DOMAIN
+from homeassistant.components.switch import DOMAIN as SWITCH_DOMAIN
 from homeassistant.const import ATTR_TEMPERATURE, CONF_API_KEY, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv, service
@@ -12,7 +13,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
 from .api import SkodaApi
-from .const import CONF_VIN, DOMAIN
+from .const import CONF_VIN, DOMAIN, WEEKDAYS
 from .coordinator import SkodaConfigEntry, SkodaCoordinator
 
 PLATFORMS = [
@@ -47,6 +48,22 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             vol.Optional("heater_source"): vol.In(["automatic", "electric"]),
         },
         func="async_start",
+    )
+    weekdays = [day.lower() for day in WEEKDAYS]
+    service.async_register_platform_entity_service(
+        hass,
+        DOMAIN,
+        "set_departure_timer",
+        entity_domain=SWITCH_DOMAIN,
+        schema={
+            vol.Optional("time"): cv.time,
+            vol.Exclusive("days", "when"): vol.All(
+                cv.ensure_list, [vol.In(weekdays)], vol.Length(min=1)
+            ),
+            vol.Exclusive("one_off_day", "when"): vol.In(weekdays),
+            vol.Optional("enabled", default=True): cv.boolean,
+        },
+        func="async_set_timer",
     )
     return True
 

@@ -265,3 +265,19 @@ def test_known_fields_match_public_library():
         return out
 
     assert paths(lib.VehicleResponse) == known(KNOWN_FIELDS)
+
+
+async def test_departure_timer(hass, aioclient_mock, vehicle):
+    await setup(hass, aioclient_mock, vehicle)
+    aioclient_mock.put(URL + "/charging-profiles/1", status=202, headers=HEADERS)
+
+    def timer():
+        return aioclient_mock.mock_calls[-1][2]["timers"][0]
+
+    name = "profile_1_timer_1_enabled"
+    await call(hass, DOMAIN, "set_departure_timer", name, "switch", time="08:30", one_off_day="saturday")
+    assert timer() == {"id": 1, "enabled": True, "time": "08:30", "type": "ONE_OFF", "oneOffDay": "SATURDAY"}
+    await call(hass, DOMAIN, "set_departure_timer", name, "switch", days=["friday", "monday"], enabled=False)
+    assert timer() == {"id": 1, "enabled": False, "time": "08:30", "type": "RECURRING", "recurringOn": ["MONDAY", "FRIDAY"]}
+    with pytest.raises(ServiceValidationError):
+        await call(hass, DOMAIN, "set_departure_timer", "profile_1_time_1_enabled", "switch", time="08:00")

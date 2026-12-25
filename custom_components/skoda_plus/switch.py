@@ -4,14 +4,17 @@ from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+from datetime import time
 from typing import Any
 
 from homeassistant.components.switch import SwitchEntity, SwitchEntityDescription
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .api import SkodaApi
+from .const import DOMAIN, WEEKDAYS
 from .coordinator import SkodaConfigEntry, SkodaCoordinator, dig
 from .entity import ProfileEntity, SkodaEntity, add_when_reported, item_by_id, profiles
 
@@ -113,7 +116,17 @@ async def async_setup_entry(
     add_when_reported(entry, async_add_entities, _create)
 
 
-class SkodaSwitch(SkodaEntity, SwitchEntity):
+class _NoTimer:
+    """Answer the timer action on a switch that is not a departure timer."""
+
+    async def async_set_timer(self, **kwargs: Any) -> None:
+        """Refuse."""
+        raise ServiceValidationError(
+            translation_domain=DOMAIN, translation_key="not_a_timer"
+        )
+
+
+class SkodaSwitch(_NoTimer, SkodaEntity, SwitchEntity):
     """Starts and stops a function."""
 
     entity_description: SkodaSwitchDescription
@@ -150,7 +163,7 @@ class SkodaSwitch(SkodaEntity, SwitchEntity):
         self.set_pending(False)
 
 
-class _ProfileSwitch(ProfileEntity, SwitchEntity):
+class _ProfileSwitch(_NoTimer, ProfileEntity, SwitchEntity):
     """Base for settings of a profile."""
 
     _attr_entity_category = EntityCategory.CONFIG
@@ -275,5 +288,33 @@ class ProfileItemSwitch(_ProfileSwitch):
 
         def _change(profile: dict[str, Any]) -> None:
             item_by_id(profile.get(self._field), self._item_id)["enabled"] = on
+
+        await self.async_change(_change)
+
+    async def async_set_timer(
+        self,
+        time: time | None = None,
+        days: list[str] | None = None,
+        one_off_day: str | None = None,
+        enabled: bool = True,
+    ) -> None:
+        """Set time and weekdays of a departure timer in one write."""
+        if self._field != "timers":
+            await super().async_set_timer()
+
+        def _change(profile: dict[str, Any]) -> None:
+            item = item_by_id(profile.get(self._field), self._item_id)
+            if time is not None:
+                with_seconds = str(item.get("time")).count(":") == 2
+                item["time"] = time.strftime("%H:%M:%S" if with_seconds else "%H:%M")
+            if one_off_day:
+                item["type"] = "ONE_OFF"
+                item["oneOffDay"] = one_off_day.upper()
+                item.pop("recurringOn", None)
+            elif days:
+                item["type"] = "RECURRING"
+                item["recurringOn"] = [day for day in WEEKDAYS if day.lower() in days]
+                item.pop("oneOffDay", None)
+            item["enabled"] = enabled
 
         await self.async_change(_change)
